@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inimi și Țepi | Reverse-Isekai Otome Visual Novel</title>
+  <meta name="description" content="Inimi și Țepi is a reverse-isekai otome visual novel blending Romanian medieval history, Transylvanian folklore, and 2D digital art.">
+
+  <!-- Google Fonts: Cinzel & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Embedded Custom Theme Styles -->
+  <style>
+    :root {
+      --bg-forest: #1B2A24;
+      --bg-forest-dark: #121D19;
+      --parchment: #FAF6EE;
+      --parchment-muted: #E6DEC8;
+      --gold: #CBB07E;
+      --gold-light: #E2C999;
+      --crimson: #922735;
+      --crimson-hover: #751C28;
+      --ink: #231F20;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-forest) !important;
+      color: var(--parchment) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .brand-title, .section-title {
+      font-family: 'Cinzel', Georgia, serif !important;
+      letter-spacing: 0.04em;
+    }
+
+    /* Navigation */
+    .custom-navbar {
+      background-color: rgba(18, 29, 25, 0.96) !important;
+      border-bottom: 1px solid rgba(203, 176, 126, 0.3);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 0;
+    }
+
+    .brand-title {
+      color: var(--gold) !important;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .custom-navbar .nav-link {
+      color: var(--parchment) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .custom-navbar .nav-link:hover,
+    .custom-navbar .nav-link.active {
+      color: var(--gold) !important;
+    }
+
+    /* Buttons */
+    .btn-crimson {
+      background-color: var(--crimson) !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--parchment) !important;
+      font-family: 'Cinzel', serif !important;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-crimson:hover {
+      background-color: var(--crimson-hover) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-outline-gold {
+      background-color: rgba(27, 42, 36, 0.7) !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      font-family: 'Cinzel', serif !important;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background-color: var(--gold) !important;
+      color: var(--bg-forest-dark) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Carousel */
+    .hero-carousel {
+      position: relative;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .hero-slide {
+      height: 82vh;
+      min-height: 520px;
+      max-height: 780px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(18, 29, 25, 0.95) 0%,
+        rgba(27, 42, 36, 0.65) 55%,
+        rgba(18, 29, 25, 0.45) 100%
+      );
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--gold);
+      background-color: rgba(18, 29, 25, 0.8);
+      color: var(--gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--parchment);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--parchment-muted);
+      max-width: 640px;
+      margin: 0 auto 1.75rem;
+    }
+
+    /* Sections */
+    .section-padding {
+      padding: 5rem 0;
+    }
+
+    .section-dark {
+      background-color: var(--bg-forest-dark);
+      border-top: 1px solid rgba(203, 176, 126, 0.2);
+      border-bottom: 1px solid rgba(203, 176, 126, 0.2);
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      color: var(--gold-light);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .gold-divider {
+      width: 72px;
+      height: 2px;
+      background-color: var(--gold);
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Story Showcase Frame */
+    .dialogue-frame {
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      background-color: var(--bg-forest-dark);
+    }
+
+    /* Character Cards (Parchment Theme) */
+    .character-card {
+      background-color: var(--parchment) !important;
+      color: var(--ink) !important;
+      border: 2px solid var(--gold) !important;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .character-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .sprite-stage {
+      background: radial-gradient(circle at center, #2A3F36 0%, var(--bg-forest-dark) 100%);
+      height: 310px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem 1rem 0;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .sprite-stage img {
+      max-height: 290px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+    }
+
+    .role-tag {
+      display: inline-block;
+      background-color: var(--crimson);
+      color: var(--parchment);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .role-tag.suitor {
+      background-color: var(--bg-forest);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+
+    .character-card h3 {
+      color: var(--crimson);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .character-card p {
+      color: var(--ink);
+      font-size: 0.93rem;
+      margin-bottom: 0;
+    }
+
+    /* Gallery Cards */
+    .gallery-card {
+      border: 1px solid rgba(203, 176, 126, 0.45);
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--bg-forest-dark);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      color: var(--parchment-muted);
+    }
+
+    /* Feature & Review Boxes */
+    .feature-box {
+      background-color: rgba(18, 29, 25, 0.85);
+      border: 1px solid rgba(203, 176, 126, 0.35);
+      border-radius: 6px;
+      padding: 1.75rem;
+      height: 100%;
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+    }
+
+    .review-card {
+      background-color: var(--parchment);
+      color: var(--ink);
+      border-left: 4px solid var(--crimson);
+      border-radius: 4px;
+      padding: 1.5rem;
+      height: 100%;
+    }
+
+    .review-stars {
+      color: var(--crimson);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--bg-forest-dark);
+      border-top: 2px solid var(--gold);
+      padding: 3rem 0 2rem;
+      color: var(--parchment-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-link {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: var(--parchment);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80">
+
+  <!-- 1. COLLAPSIBLE NAVIGATION BAR -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <img src="assets/logo.png" alt="Inimi și Țepi Logo" width="42" height="42" class="object-fit-contain">
+        <span class="brand-title">Inimi și Țepi</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#story">The Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#characters">Characters</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Art Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features &amp; Reviews</a></li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <a class="btn btn-crimson px-4" href="https://itch.io" target="_blank" rel="noopener">Play Demo</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HERO FULL-BLEED CAROUSEL -->
+  <header id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="5500">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="hero-slide" style="background-image: url('assets/bg-church.webp');">
+          <div class="hero-overlay">
+            <div class="container text-center">
+              <span class="hero-badge">Reverse-Isekai Otome Visual Novel</span>
+              <h1 class="hero-title">Inimi și Țepi</h1>
+              <p class="hero-subtitle">When an ancient Transylvanian curse pulls three 15th-century warriors into modern Cluj-Napoca, history collides with heartache.</p>
+              <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="#characters" class="btn btn-crimson btn-lg px-4">Meet the Cast</a>
+                <a href="#story" class="btn btn-outline-gold btn-lg px-4">Discover the Lore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="hero-slide" style="background-image: url('assets/bg-village-fest.webp');">
+          <div class="hero-overlay">
+            <div class="container text-center">
+              <span class="hero-badge">Folklore &amp; Modernity</span>
+              <h2 class="hero-title">Tradition Meets the 21st Century</h2>
+              <p class="hero-subtitle">Guide displaced medieval figures through university life, the Sânziene festival, and modern Romanian culture.</p>
+              <a href="#features" class="btn btn-crimson btn-lg px-4">Explore Gameplay</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="hero-slide" style="background-image: url('assets/bg-forest-night.webp');">
+          <div class="hero-overlay">
+            <div class="container text-center">
+              <span class="hero-badge">Branching Narrative</span>
+              <h2 class="hero-title">Every Choice Leaves a Thorn</h2>
+              <p class="hero-subtitle">Navigate rivalries, buried secrets, and three distinct romance routes with multiple endings.</p>
+              <a href="https://itch.io" target="_blank" rel="noopener" class="btn btn-crimson btn-lg px-4">Download Free Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </header>
+
+  <!-- 3. STORY & IN-GAME DIALOGUE SHOWCASE -->
+  <section id="story" class="section-padding">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="section-kicker">The Premise</span>
+          <h2 class="section-title">A Rift Between Centuries</h2>
+          <p class="mb-3">
+            During a late-night restoration shift at a fortified Transylvanian church, art history student <strong>Amina</strong> accidentally awakens an arcane seal bound in iron and dried rose thorns.
+          </p>
+          <p class="mb-4">
+            By dawn, three figures from Wallachia and Transylvania's turbulent past stand in her apartment—armed with broadswords, medieval honor codes, and zero understanding of smartphones or public transit.
+          </p>
+          <ul class="list-unstyled d-grid gap-2 mb-4">
+            <li><i class="bi bi-stars text-warning me-2"></i> <strong>Authentic Setting:</strong> Inspired by Cluj-Napoca landmarks and Carpathian folklore.</li>
+            <li><i class="bi bi-compass text-warning me-2"></i> <strong>Three Perspective Lenses:</strong> Experience the story alongside Amina, Song, and Ingrid.</li>
+            <li><i class="bi bi-heart-fill text-danger me-2"></i> <strong>Meaningful Choices:</strong> Balance historical duty against modern second chances.</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="dialogue-frame">
+            <img src="assets/ui-dialogue.webp" alt="Inimi și Țepi Ren'Py Dialogue Interface" class="img-fluid w-100">
+          </div>
+          <p class="text-center small mt-2" style="color: var(--parchment-muted);">
+            In-engine dialogue interface built in Ren'Py featuring custom parchment UI and hand-painted character sprites.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CHARACTERS (PROTAGONISTS & SUITORS) -->
+  <section id="characters" class="section-padding section-dark">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-kicker">Dramatis Personae</span>
+        <h2 class="section-title">Heroines &amp; Historical Suitors</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <!-- Heroines Row -->
+      <h3 class="h5 text-uppercase mb-3" style="color: var(--gold); letter-spacing: 0.1em;">Modern Heroines</h3>
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <article class="character-card">
+            <div class="sprite-stage">
+              <img src="assets/mc-amina.png" alt="Amina Character Sprite" loading="lazy">
+            </div>
+            <div class="p-4">
+              <span class="role-tag">Protagonist</span>
+              <h3>Amina</h3>
+              <p>A pragmatic heritage-restoration student in Cluj whose skeptical worldview unravels the morning the church seal breaks.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4">
+          <article class="character-card">
+            <div class="sprite-stage">
+              <img src="assets/mc-song.png" alt="Song Character Sprite" loading="lazy">
+            </div>
+            <div class="p-4">
+              <span class="role-tag">Co-Lead</span>
+              <h3>Song</h3>
+              <p>An observant student that won't back down in the face of magical madness.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4">
+          <article class="character-card">
+            <div class="sprite-stage">
+              <img src="assets/mc-ingrid.png" alt="Ingrid Character Sprite" loading="lazy">
+            </div>
+            <div class="p-4">
+              <span class="role-tag">Co-Lead</span>
+              <h3>Ingrid</h3>
+              <p>A sharp-witted museum archivist determined to keep the displaced warriors out of modern legal trouble.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Suitors Row -->
+      <h3 class="h5 text-uppercase mb-3" style="color: var(--gold); letter-spacing: 0.1em;">Displaced Suitors</h3>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="character-card">
+            <div class="sprite-stage">
+              <img src="assets/li-mihai.png" alt="Mihai Character Sprite" loading="lazy">
+            </div>
+            <div class="p-4">
+              <span class="role-tag suitor">Romance Route I</span>
+              <h3>Mihai</h3>
+              <p>A stoic border captain bound by an unfulfilled oath. Beneath his guarded armor lies dry humor and fierce loyalty.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4">
+          <article class="character-card">
+            <div class="sprite-stage">
+              <img src="assets/li-mircea.png" alt="Mircea Character Sprite" loading="lazy">
+            </div>
+            <div class="p-4">
+              <span class="role-tag suitor">Romance Route II</span>
+              <h3>Mircea</h3>
+              <p>A silver-tongued court envoy who adapts suspiciously fast to espresso bars.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-4">
+          <article class="character-card">
+            <div class="sprite-stage">
+              <img src="assets/li-vlad.png" alt="Vlad Character Sprite" loading="lazy">
+            </div>
+            <div class="p-4">
+              <span class="role-tag suitor">Romance Route III</span>
+              <h3>Vlad</h3>
+              <p>An intense, brooding voievode heir haunted by betrayal. Winning his trust requires confronting the darkest chapters of his past.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ENVIRONMENT ART GALLERY -->
+  <section id="gallery" class="section-padding">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-kicker">Visual Development</span>
+        <h2 class="section-title">Painted Worlds of Transylvania</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="gallery-card">
+            <img src="assets/bg-church.webp" alt="Fortified Saxon Church Background" loading="lazy">
+            <div class="gallery-caption">
+              <strong class="d-block text-light">The Fortified Sanctuary</strong>
+              Where the story takes it's turn.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-card">
+            <img src="assets/bg-village-fest.webp" alt="Transylvanian Festival Background" loading="lazy">
+            <div class="gallery-caption">
+              <strong class="d-block text-light">Midsummer Courtyard</strong>
+              Lanterns, flowers, and echoes of old Carpathian songs.
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="gallery-card">
+            <img src="assets/bg-forest-night.webp" alt="Moonlit Carpathian Forest Background" loading="lazy">
+            <div class="gallery-caption">
+              <strong class="d-block text-light">Hoia Whispering Woods</strong>
+              Midnight crossroads where ancient pacts are tested.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KEY FEATURES & CRITIC / PLAYER REVIEWS -->
+  <section id="features" class="section-padding section-dark">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-kicker">Game Overview</span>
+        <h2 class="section-title">Features &amp; Early Impressions</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-brush"></i></div>
+            <h3 class="h5" style="color: var(--gold-light);">100% Original 2D Art</h3>
+            <p class="small mb-0">Hand-painted character sprites, multi-expression portraits, and atmospheric Transylvanian backgrounds.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-diagram-3"></i></div>
+            <h3 class="h5" style="color: var(--gold-light);">9 Distinct Endings</h3>
+            <p class="small mb-0">Every dialogue choice shifts trust, historical tension, and whether your suitor stays or returns.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-journal-bookmark"></i></div>
+            <h3 class="h5" style="color: var(--gold-light);">Codex of Folklore</h3>
+            <p class="small mb-0">Unlock illustrated glossary (WIP).</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-music-note-beamed"></i></div>
+            <h3 class="h5" style="color: var(--gold-light);">Chamber &amp; Folk Score</h3>
+            <p class="small mb-0">Dynamic soundtrack to be created(WIP).</p>
+          </div>
+        </div>
+      </div>
+
+  <!-- 7. FOOTER & CALL TO ACTION -->
+  <footer class="text-center">
+    <div class="container">
+      <img src="assets/logo.png" alt="Inimi și Țepi Emblem" width="54" height="54" class="mb-3 object-fit-contain">
+      <h2 class="h4 mb-2" style="color: var(--gold);">Begin Your Chapter in Inimi și Țepi</h2>
+      <p class="mb-4 mx-auto" style="max-width: 520px;">
+        Available for Windows. Download the playable demo and step across the threshold.
+      </p>
+      <a href="https://itch.io" target="_blank" rel="noopener" class="btn btn-crimson px-5 py-2 mb-4">Get the Demo on Itch.io</a>
+      <hr style="border-color: rgba(203, 176, 126, 0.25);">
+      <p class="small mb-0">
+        &copy; 2026 Inimi și Țepi — Original Visual Novel &amp; Digital Art Project. All artwork, writing, and assets created originally for this project.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
